@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admission Offer | Vanguard University School of Medicine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+--maroon:#7a1e2d;--gold:#d4af37;
+}
+body{margin:0;font-family:Georgia;background:#fff;overflow-x:hidden}
+.wrapper{
+max-width:900px;margin:80px auto;padding:50px;border-radius:22px;
+box-shadow:0 30px 90px rgba(0,0,0,.12)
+}
+h1,h2{color:var(--maroon);text-align:center}
+.div{height:1px;background:#ddd;margin:40px 0}
+.congrats{font-size:38px;text-align:center;color:var(--maroon);
+text-shadow:0 0 18px var(--gold);margin-bottom:30px}
+section h3{color:var(--maroon)}
+footer{text-align:center;color:#555;margin-top:60px}
+
+/* CONFETTI */
+.confetti span{
+position:fixed;width:8px;height:14px;top:-10px;
+background:var(--c);left:var(--x);
+animation:fall linear infinite;opacity:.9
+}
+@keyframes fall{
+to{transform:translateY(120vh) rotate(720deg)}
+}
+
+/* RIBBONS */
+.ribbon{
+position:fixed;width:6px;height:60px;border-radius:4px;
+top:-80px;left:var(--x);background:var(--c);
+animation:ribbonFall linear infinite;
+}
+@keyframes ribbonFall{
+to{transform:translateY(130vh) rotate(360deg)}
+}
+
+/* FIREWORKS */
+.firework span{
+position:fixed;width:6px;height:6px;border-radius:50%;
+background:var(--c);
+animation:boom 1.6s ease-out forwards;
+}
+@keyframes boom{
+from{transform:translate(0,0);opacity:1}
+to{transform:translate(var(--bx),var(--by));opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+<h1>Admission Offer</h1>
+<h2>Doctor of Medicine (MD) Program<br>Vanguard University School of Medicine</h2>
+<div class="div"></div>
+
+<div class="congrats">🎉 Congratulations Mr. Taofeeq Adekola Akinlabi! 🎊</div>
+
+<p>We are pleased to formally offer you admission to the Doctor of Medicine (MD) Program at Vanguard University School of Medicine.</p>
+<p>On behalf of the Faculty and the Admissions Committee of Vanguard University School of Medicine, we are delighted to extend this offer of admission for the upcoming academic year.</p>
+<p>Your application demonstrated strong academic preparation, intellectual rigor, and a clear readiness for the demands of medical education.</p>
+
+<section>
+<h3>An Academic Community</h3>
+<ul>
+<li>Mastery of foundational and clinical sciences</li>
+<li>Thoughtful, evidence-based medical practice</li>
+<li>Professional integrity and lifelong learning</li>
+<li>Leadership in global healthcare</li>
+</ul>
+</section>
+
+<footer>
+Office of Admissions<br>Vanguard University School of Medicine<br>Admissions@vusom.org
+</footer>
+</div>
+
+<div class="confetti" id="confetti"></div>
+<div class="firework" id="firework"></div>
+
+<script>
+const colors=["#7a1e2d","#FFD700","#FF6F61","#4F9DA6","#6A4C93","#2E8B57","#fff"];
+
+setInterval(()=>{
+const c=document.createElement("span");
+c.style.setProperty("--x",Math.random()*100+"vw");
+c.style.setProperty("--c",colors[Math.floor(Math.random()*colors.length)]);
+c.style.animationDuration=3+Math.random()*4+"s";
+document.getElementById("confetti").appendChild(c);
+setTimeout(()=>c.remove(),8000);
+},80);
+
+// RIBBONS
+setInterval(()=>{
+const r=document.createElement("div");
+r.className="ribbon";
+r.style.setProperty("--x",Math.random()*100+"vw");
+r.style.setProperty("--c",colors[Math.floor(Math.random()*colors.length)]);
+r.style.animationDuration=5+Math.random()*6+"s";
+document.body.appendChild(r);
+setTimeout(()=>r.remove(),12000);
+},350);
+
+// FIREWORKS
+setInterval(()=>{
+const fx=document.getElementById("firework");
+for(let i=0;i<40;i++){
+const p=document.createElement("span");
+p.style.setProperty("--c",colors[Math.floor(Math.random()*colors.length)]);
+p.style.left=Math.random()*100+"vw";
+p.style.top=Math.random()*60+"vh";
+const angle=Math.random()*360;
+const power=80+Math.random()*120;
+p.style.setProperty("--bx",Math.cos(angle*Math.PI/180)*power+"px");
+p.style.setProperty("--by",Math.sin(angle*Math.PI/180)*power+"px");
+fx.appendChild(p);
+setTimeout(()=>p.remove(),1600);
+}
+},2500);
+</script>
+</body>
+</html>
